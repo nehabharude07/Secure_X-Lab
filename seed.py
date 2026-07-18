@@ -17,12 +17,14 @@ import os
 import sqlite3
 from werkzeug.security import generate_password_hash
 
+import db as _db
+
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DB_PATH = os.path.join(BASE_DIR, "instance", "securex.db")
+DB_PATH = _db.DB_PATH  # single source of truth - respects the DB_PATH env override
 SCHEMA_PATH = os.path.join(BASE_DIR, "schema.sql")
 DATASET_DIR = os.path.join(BASE_DIR, "dataset")
 
-os.makedirs(os.path.join(BASE_DIR, "instance"), exist_ok=True)
+os.makedirs(os.path.dirname(DB_PATH), exist_ok=True)
 
 # ---------------------------------------------------------------------------
 # Real, embeddable YouTube videos (verified public course videos).

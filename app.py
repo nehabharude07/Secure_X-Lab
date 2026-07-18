@@ -84,6 +84,8 @@ def inject_user():
 # ---------------------------------------------------------------------------
 @app.route("/")
 def home():
+    if "user_id" not in session:
+        return redirect(url_for("login"))
     paths = db.query("SELECT * FROM learning_paths")
     return render_template("index.html", paths=paths)
 
@@ -822,9 +824,14 @@ def not_found(e):
     return render_template("404.html"), 404
 
 
+# Auto-create the database on first load if it doesn't exist yet - this runs
+# whether the app is started directly (`python app.py`) or imported by a
+# production WSGI server (gunicorn, Vercel, etc.), so the DB is never missing.
+if not os.path.exists(db.DB_PATH):
+    print("No database found - creating one automatically by running seed.py...")
+    import seed
+    seed.run()
+
+
 if __name__ == "__main__":
-    if not os.path.exists(db.DB_PATH):
-        print("No database found - creating one automatically by running seed.py...")
-        import seed
-        seed.run()
-    app.run(debug=True, port= 5111)
+    app.run(debug=True, port=5111)

@@ -103,7 +103,16 @@ To start fresh at any time, just re-run `python seed.py` — it drops and recrea
 
 ---
 
-## 5. Dataset — where to add it
+## 5. Adding a notes link or changing a video (no code needed)
+
+As an **instructor or admin**, go to **Instructor Panel → Edit** next to any course. You can update:
+- **Video URL** (must be `https://www.youtube.com/embed/VIDEO_ID` format)
+- **Notes** text (paste any link directly inside this text and it becomes clickable automatically)
+- **Notes link** - a dedicated URL (PDF, Google Doc, Notion page, etc.) that shows as a "📄 View full notes" button under "2. Read notes" on the course page
+
+If you'd rather edit the seed data directly in code, open **`seed.py`** and find the `courses` list - each course is a tuple `(path, title, description, video_url, notes, notes_url)`. Edit the 4th value for video, 5th for notes text, 6th for the notes link, then re-run `python seed.py`.
+
+## 6. Dataset — where to add it
 
 Two starter datasets already ship in **`/dataset`** and power two of the labs:
 
@@ -125,7 +134,7 @@ This keeps all sample/lab data in one predictable place instead of scattering ha
 
 ---
 
-## 6. Architecture
+## 7. Architecture
 
 See **`docs/architecture_diagram.svg`** for the full system diagram (also embedded in the project report). In short:
 
@@ -144,7 +153,29 @@ SQLite database (instance/securex.db) ← seeded from schema.sql + /dataset CSVs
 
 ---
 
-## 7. Notes for scaling to production
+## 8. Deploying this app
+
+This app is a classic Flask + SQLite server: it needs to run as a normal, **always-on process with a writable filesystem** - not a stateless serverless function. That distinction matters a lot for where you deploy it.
+
+### ✅ Recommended: Render (or Railway) - free, and just works
+1. Push this project to a GitHub repo.
+2. On [render.com](https://render.com), create a **New Web Service** from that repo.
+3. Build command: `pip install -r requirements.txt`
+4. Start command: `gunicorn app:app`
+5. Deploy. On first request, the app auto-creates and seeds the database (same as running locally) - no extra steps needed.
+
+Railway works the same way (it also auto-detects the `Procfile` / `gunicorn app:app`).
+
+### ⚠️ Vercel - technically possible, but not recommended
+Vercel runs Python as **stateless serverless functions**: the filesystem is read-only except `/tmp`, and `/tmp` is wiped on every "cold start". A `vercel.json` + `api/index.py` are included in this project so it *will* run there (it points the database to `/tmp`), but:
+- Every cold start = a fresh, empty database. Accounts, progress, and certificates made earlier will disappear.
+- Two visitors can even land on two different instances with two different databases at the same time.
+
+This is fine only for a quick UI demo/click-through, not for a real submission where data needs to persist. If you want it to work properly on Vercel, the database needs to move to a real hosted database (e.g. a free Postgres on Supabase/Neon) instead of SQLite - that's a bigger change than a config tweak, so Render/Railway is the much easier path for this project as-is.
+
+---
+
+## 9. Notes for scaling to production
 
 - Swap `sqlite3` for `SQLAlchemy` + PostgreSQL/MongoDB Atlas for concurrent multi-user load.
 - Replace session-based auth with JWT if you split the frontend into a separate React app.
@@ -154,6 +185,6 @@ SQLite database (instance/securex.db) ← seeded from schema.sql + /dataset CSVs
 
 ---
 
-## 8. License
+## 10. License
 
 Released under the [MIT License](LICENSE) — free to use, modify, and submit as a academic project.
