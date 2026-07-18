@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+
+<div class="hero">
+  <div class="grid grid-2" style="align-items:center; gap:48px;">
+    <div class="hero-inner">
+      <span class="eyebrow">Cyber Defence Learning Playground</span>
+      <h1>Learn to <span class="accent">defend</span>,<br>not just to attack.</h1>
+      <p class="lead">SecureX Lab teaches practical cybersecurity through safe, interactive simulations — phishing triage, firewall rules, log analysis, incident response, and more. No real systems are ever put at risk.</p>
+      <div class="hero-actions">
+        <a href="{{ url_for('register') }}" class="btn btn-primary">Start Learning Free</a>
+        <a href="{{ url_for('learning_paths') }}" class="btn">Browse Learning Paths</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="terminal-window">
+        <div class="terminal-bar"><span></span><span></span><span></span></div>
+        <div class="terminal-body">
+          <div><span class="dim">$</span> securex scan --target incoming_mail.eml</div>
+          <div class="out">[+] Sender domain: paypa1-support.com</div>
+          <div class="out">[!] Lookalike domain detected (paypa1 ≠ paypal)</div>
+          <div class="out">[!] Urgency language found: "within 24 hours"</div>
+          <div><span class="dim">$</span> verdict: <span style="color:var(--danger)">PHISHING</span></div>
+          <div class="mt-2"><span class="dim">$</span> _</div>
+        </div>
+      </div>
+      <svg class="mascot" viewBox="0 0 160 175" xmlns="http://www.w3.org/2000/svg">
+        <line x1="80" y1="25" x2="80" y2="10" stroke="var(--accent)" stroke-width="3"/>
+        <circle cx="80" cy="8" r="6" fill="var(--amber)"/>
+        <path d="M80 25 L140 45 V95 C140 135 110 160 80 170 C50 160 20 135 20 95 V45 Z" fill="var(--bg-raised)" stroke="var(--accent)" stroke-width="4"/>
+        <rect x="40" y="70" width="80" height="55" rx="18" fill="var(--bg-panel-2)" stroke="var(--border)" stroke-width="2"/>
+        <circle cx="62" cy="97" r="9" fill="var(--accent)"/>
+        <circle cx="98" cy="97" r="9" fill="var(--accent)"/>
+        <path d="M65 110 Q80 120 95 110" stroke="var(--accent)" stroke-width="3" fill="none" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<div class="stats-strip">
+  <div class="stat"><div class="num">15+</div><div class="label">Interactive labs</div></div>
+  <div class="stat"><div class="num">12</div><div class="label">Learning paths</div></div>
+  <div class="stat"><div class="num">3</div><div class="label">Skill tiers</div></div>
+  <div class="stat"><div class="num">100%</div><div class="label">Safe simulations</div></div>
+</div>
+
+<div class="mt-4">
+  <div class="section-title">
+    <h2>About the platform</h2>
+  </div>
+  <div class="grid grid-3">
+    <div class="card">
+      <h3>🛡️ Defence-first</h3>
+      <p>Every exercise trains detection and response, never offensive hacking against real infrastructure.</p>
+    </div>
+    <div class="card">
+      <h3>🧪 Hands-on labs</h3>
+      <p>Practice on realistic, safe simulations: emails, firewalls, logs, and sample files.</p>
+    </div>
+    <div class="card">
+      <h3>📈 Track your growth</h3>
+      <p>Earn XP, badges, and certificates as you complete courses, labs, and quizzes.</p>
+    </div>
+  </div>
+</div>
+
+<div class="mt-4">
+  <div class="section-title"><h2>Learning paths</h2><a href="{{ url_for('learning_paths') }}">View all →</a></div>
+  <div class="grid grid-3">
+    {% for p in paths[:6] %}
+    <div class="card">
+      <span class="tag tag-{{ p.level|lower }}">{{ p.level }}</span>
+      <h3 class="mt-1">{{ p.name }}</h3>
+      <p>{{ p.description }}</p>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="mt-4 panel">
+  <div class="section-title"><h2>Why choose SecureX Lab?</h2></div>
+  <div class="grid grid-2">
+    <div>
+      <p class="text-dim">Instead of attacking real systems, students practice inside safe simulations: inspecting phishing emails, configuring simulated firewalls, reading network traffic logs, and walking through incident response — all in a controlled, ethical environment built for learning.</p>
+    </div>
+    <div>
+      <p class="text-dim">Instructors can build courses and monitor progress; admins manage the whole platform. Everyone — student, instructor, or institution — gets a structured path from theory to hands-on cyber defence skill.</p>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

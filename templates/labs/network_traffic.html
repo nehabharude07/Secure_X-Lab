@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Network Traffic Analysis{% endblock %}
+{% block content %}
+<span class="eyebrow">Lab · Network Security</span>
+<h1 class="mt-1">📡 Network Traffic Analysis</h1>
+<p class="text-dim">Review the simulated connection logs and flag any that look suspicious.</p>
+
+{% if result %}
+<div class="verdict verdict-{{ 'correct' if result.score >= 70 else 'incorrect' }} mt-2">
+  You scored {{ result.correct }}/{{ result.total }} ({{ result.score }}%)
+</div>
+{% endif %}
+
+<form method="POST" class="panel mt-3">
+  <table>
+    <tr><th>Time</th><th>Src IP</th><th>Dst IP</th><th>Port</th><th>Proto</th><th>Bytes</th><th>Flag</th></tr>
+    {% for log in logs %}
+    <tr>
+      <td class="mono">{{ log.timestamp }}</td>
+      <td class="mono">{{ log.src_ip }}</td>
+      <td class="mono">{{ log.dst_ip }}</td>
+      <td>{{ log.port }}</td>
+      <td>{{ log.protocol }}</td>
+      <td>{{ "{:,}".format(log.bytes) }}</td>
+      <td>
+        <select name="log_{{ log.id }}" style="padding:4px 8px;font-size:12px;">
+          <option value="normal">Normal</option>
+          <option value="suspicious">Suspicious</option>
+        </select>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+  <button class="btn btn-primary mt-2" type="submit">Submit analysis</button>
+</form>
+{% endblock %}

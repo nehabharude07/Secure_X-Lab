@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Ask a Question{% endblock %}
+{% block content %}
+<span class="eyebrow">Community</span>
+<h1 class="mt-1">Ask a question</h1>
+<form method="POST" class="panel mt-3" style="max-width:600px;">
+  <div class="form-group"><label>Title</label><input type="text" name="title" required></div>
+  <div class="form-group"><label>Details</label><textarea name="content" rows="5" required></textarea></div>
+  <button class="btn btn-primary btn-block" type="submit">Post</button>
+</form>
+{% endblock %}

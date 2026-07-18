@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Firewall Rule Builder{% endblock %}
+{% block content %}
+<span class="eyebrow">Lab · Firewall Basics</span>
+<h1 class="mt-1">🧱 Firewall Rule Builder</h1>
+<p class="text-dim">Configure which ports are allowed, then run the simulated traffic through your rules.</p>
+
+<div class="grid grid-2 mt-3" style="align-items:start;">
+  <div class="panel">
+    <h3>Incoming traffic (simulated)</h3>
+    <table>
+      <tr><th>Source</th><th>Port</th><th>Protocol</th><th>Description</th></tr>
+      {% for t in traffic %}
+      <tr><td class="mono">{{ t.src }}</td><td>{{ t.dst_port }}</td><td>{{ t.protocol }}</td><td class="text-dim">{{ t.label }}</td></tr>
+      {% endfor %}
+    </table>
+  </div>
+
+  <form method="POST" class="panel">
+    <h3>Your firewall rules</h3>
+    <div class="form-group">
+      <label>Allowed ports (comma-separated)</label>
+      <input type="text" name="allowed_ports" placeholder="e.g. 80, 443" value="80,443">
+    </div>
+    <div class="form-group">
+      <label style="display:flex;align-items:center;gap:8px;text-transform:none;font-weight:500;">
+        <input type="checkbox" name="block_external" style="width:auto;" checked> Block risky external sources by default
+      </label>
+    </div>
+    <button class="btn btn-primary btn-block" type="submit">Apply rules & run traffic</button>
+  </form>
+</div>
+
+{% if result %}
+<div class="panel mt-3">
+  <div class="verdict verdict-{{ 'correct' if result.score >= 70 else 'incorrect' }}">Rule effectiveness: {{ result.score }}%</div>
+  <table class="mt-2">
+    <tr><th>Source</th><th>Port</th><th>Should be</th><th>Your rules did</th><th>Match</th></tr>
+    {% for o in result.outcomes %}
+    <tr>
+      <td class="mono">{{ o.src }}</td><td>{{ o.dst_port }}</td>
+      <td>{{ o.correct_action }}</td><td>{{ o.taken_action }}</td>
+      <td>{{ '✅' if o.match else '❌' }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endif %}
+{% endblock %}

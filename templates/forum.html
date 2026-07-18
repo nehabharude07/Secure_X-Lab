@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Discussion Forum{% endblock %}
+{% block content %}
+<div class="flex-between">
+  <div>
+    <span class="eyebrow">Community</span>
+    <h1 class="mt-1">Discussion Forum</h1>
+  </div>
+  {% if current_user %}<a href="{{ url_for('forum_new') }}" class="btn btn-primary">+ Ask a question</a>{% endif %}
+</div>
+
+<div class="panel mt-3">
+  {% for p in posts %}
+  <div class="item-row">
+    <div>
+      <a href="{{ url_for('forum_post', post_id=p.id) }}"><strong>{{ p.title }}</strong></a>
+      <div class="text-dim" style="font-size:13px;">by {{ p.author }} · {{ p.created_at }}</div>
+    </div>
+  </div>
+  {% else %}
+  <p class="text-dim">No discussions yet. Be the first to ask a question!</p>
+  {% endfor %}
+</div>
+{% endblock %}

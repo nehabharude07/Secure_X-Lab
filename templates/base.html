@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}SecureX Lab{% endblock %} · SecureX Lab</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container">
+    <a class="brand" href="{{ url_for('home') }}">
+      <span class="dot"></span> SecureX<span style="color:var(--text-faint)">_Lab</span>
+    </a>
+    <div class="nav-links">
+      <a href="{{ url_for('learning_paths') }}" class="{{ 'active' if request.endpoint=='learning_paths' }}">Learning Paths</a>
+      <a href="{{ url_for('leaderboard') }}" class="{{ 'active' if request.endpoint=='leaderboard' }}">Leaderboard</a>
+      <a href="{{ url_for('forum') }}" class="{{ 'active' if request.endpoint=='forum' }}">Forum</a>
+      {% if current_user %}
+        <a href="{{ url_for('dashboard') }}" class="{{ 'active' if request.endpoint=='dashboard' }}">Dashboard</a>
+        {% if current_user.role == 'instructor' %}<a href="{{ url_for('instructor_panel') }}">Instructor</a>{% endif %}
+        {% if current_user.role == 'admin' %}<a href="{{ url_for('admin_panel') }}">Admin</a>{% endif %}
+      {% endif %}
+    </div>
+    <div class="nav-cta">
+      {% if current_user %}
+        <span class="tag tag-role">{{ current_user.role }}</span>
+        <a href="{{ url_for('logout') }}" class="btn btn-sm">Log out</a>
+      {% else %}
+        <a href="{{ url_for('login') }}" class="btn btn-sm">Log in</a>
+        <a href="{{ url_for('register') }}" class="btn btn-primary btn-sm">Register</a>
+      {% endif %}
+    </div>
+  </div>
+</nav>
+
+<div class="main-content">
+  <div class="container">
+    {% if request.endpoint not in ['home', 'course_detail', 'certificate'] %}
+    <a href="javascript:history.back()" class="back-link universal-back">&larr; Back</a>
+    {% endif %}
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="mt-2">
+        {% for category, message in messages %}
+          <div class="flash flash-{{ category }}">{{ message }}</div>
+        {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="{{ url_for('home') }}"><span class="dot"></span> SecureX<span style="color:var(--text-faint)">_Lab</span></a>
+        <p>A cyber defence learning playground where students build real, hands-on security skills through safe, guided simulations — not theory alone.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <a href="{{ url_for('learning_paths') }}">Learning Paths</a>
+        <a href="{{ url_for('leaderboard') }}">Leaderboard</a>
+        <a href="{{ url_for('forum') }}">Discussion Forum</a>
+        {% if current_user %}<a href="{{ url_for('dashboard') }}">Dashboard</a>{% endif %}
+      </div>
+      <div class="footer-col">
+        <h4>Account</h4>
+        {% if current_user %}
+          <a href="{{ url_for('progress') }}">My Progress</a>
+          <a href="{{ url_for('logout') }}">Log out</a>
+        {% else %}
+          <a href="{{ url_for('login') }}">Log in</a>
+          <a href="{{ url_for('register') }}">Register</a>
+          <a href="{{ url_for('forgot_password') }}">Forgot password</a>
+        {% endif %}
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <a href="{{ url_for('contact') }}">Contact Us</a>
+        <a href="{{ url_for('home') }}">About</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 SecureX Lab — Cyber Defence Learning Playground</div>
+      <div class="footer-social">
+        <!-- TO ADD YOUR REAL LINKS: replace the href="#" below with your
+             actual GitHub / LinkedIn / X (Twitter) profile or project URLs. -->
+        <a href="https://github.com/nehabharude07" title="GitHub">GH</a>
+        <a href="https://www.linkedin.com/in/neha-bharule-474b4522b/" title="LinkedIn">in</a>
+        <a href="https://x.com/BharuleNeh28700" title="Twitter/X">X</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- AI Assistant widget (feature 14) -->
+<button id="ai-widget-toggle" title="Ask the AI Assistant">
+  <svg viewBox="0 0 160 175" width="30" height="30" xmlns="http://www.w3.org/2000/svg">
+    <path d="M80 25 L140 45 V95 C140 135 110 160 80 170 C50 160 20 135 20 95 V45 Z" fill="#04160f" opacity="0.15"/>
+    <circle cx="62" cy="97" r="10" fill="#04160f"/>
+    <circle cx="98" cy="97" r="10" fill="#04160f"/>
+    <path d="M63 112 Q80 124 97 112" stroke="#04160f" stroke-width="4" fill="none" stroke-linecap="round"/>
+  </svg>
+</button>
+<div id="ai-widget-panel">
+  <div id="ai-widget-header">
+    <span>SECUREX_ASSISTANT</span>
+    <span id="ai-widget-close" style="cursor:pointer;color:var(--text-faint)">✕</span>
+  </div>
+  <div id="ai-widget-messages">
+    <div class="ai-msg bot">Hi! Ask me about phishing, passwords, firewalls, malware, or incident response.</div>
+  </div>
+  <div id="ai-widget-input-row">
+    <input id="ai-widget-input" type="text" placeholder="Type a question...">
+    <button id="ai-widget-send">Send</button>
+  </div>
+</div>
+<script src="{{ url_for('static', filename='js/assistant.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

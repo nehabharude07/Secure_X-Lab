@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Incident Response Simulation{% endblock %}
+{% block content %}
+<span class="eyebrow">Lab · Incident Response</span>
+<h1 class="mt-1">🚨 Incident Response Simulation</h1>
+<div class="panel mt-2" style="border-color:var(--danger);">
+  <strong style="color:var(--danger);">Scenario:</strong> <span class="text-dim">The company server is infected. Choose the correct order of response actions below.</span>
+</div>
+
+{% if result %}
+<div class="verdict verdict-{{ 'correct' if result.score >= 70 else 'incorrect' }} mt-3">Sequence accuracy: {{ result.score }}%</div>
+<div class="panel mt-2">
+  <h3>Correct order</h3>
+  <ol class="text-dim">
+    {% for step in result.correct_order %}<li>{{ steps[step] }}</li>{% endfor %}
+  </ol>
+</div>
+{% endif %}
+
+<form method="POST" class="panel mt-3">
+  <p class="text-dim">Drag isn't required — just rank each step 1st through 5th using the dropdowns, matching the order you'd take them in.</p>
+  <div id="ir-steps">
+    {% for key, desc in steps.items() %}
+    <div class="item-row">
+      <span>{{ desc }}</span>
+      <select class="rank-select" data-key="{{ key }}" style="max-width:100px;">
+        <option value="">#</option>
+        {% for i in range(1,6) %}<option value="{{ i }}">{{ i }}</option>{% endfor %}
+      </select>
+    </div>
+    {% endfor %}
+  </div>
+  <button class="btn btn-primary mt-2" type="submit" id="ir-submit">Submit sequence</button>
+</form>
+
+<script>
+// Reorder hidden 'step' inputs based on chosen rank before submit
+document.getElementById('ir-submit').closest('form').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const selects = Array.from(document.querySelectorAll('#ir-steps select.rank-select'));
+  const ranked = selects.filter(s => s.value).sort((a,b) => a.value - b.value);
+  const form = this;
+  ranked.forEach(s => {
+    const hidden = document.createElement('input');
+    hidden.type = 'hidden'; hidden.name = 'step'; hidden.value = s.dataset.key;
+    form.appendChild(hidden);
+  });
+  form.submit();
+});
+</script>
+{% endblock %}

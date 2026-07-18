@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Edit Course{% endblock %}
+{% block content %}
+<span class="eyebrow">Instructor Panel</span>
+<h1 class="mt-1">Edit course</h1>
+
+<form method="POST" class="panel mt-3" style="max-width:600px;">
+  <div class="form-group">
+    <label>Learning path</label>
+    <select name="path_id" required>
+      {% for p in paths %}<option value="{{ p.id }}" {{ 'selected' if p.id == course.path_id }}>{{ p.name }} ({{ p.level }})</option>{% endfor %}
+    </select>
+  </div>
+  <div class="form-group"><label>Course title</label><input type="text" name="title" value="{{ course.title }}" required></div>
+  <div class="form-group"><label>Description</label><textarea name="description" rows="3" required>{{ course.description }}</textarea></div>
+  <div class="form-group">
+    <label>Video URL</label>
+    <input type="text" name="video_url" value="{{ course.video_url }}" placeholder="https://www.youtube.com/embed/VIDEO_ID">
+    <div class="form-hint">Must be an embed-ready link: https://www.youtube.com/embed/VIDEO_ID</div>
+  </div>
+  <div class="form-group"><label>Notes / reading material</label><textarea name="notes" rows="4" placeholder="You can paste a link directly in here too - it becomes clickable automatically.">{{ course.notes }}</textarea></div>
+  <div class="form-group"><label>Notes link (optional)</label><input type="text" name="notes_url" value="{{ course.notes_url or '' }}" placeholder="https://... (PDF, Google Doc, Notion, etc.)"></div>
+  <button class="btn btn-primary btn-block" type="submit">Save changes</button>
+</form>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }}{% endblock %}
+{% block content %}
+<span class="eyebrow">Discussion</span>
+<h1 class="mt-1">{{ post.title }}</h1>
+<p class="text-dim">by {{ post.author }} · {{ post.created_at }}</p>
+
+<div class="panel mt-2">{{ post.content }}</div>
+
+<h2 class="mt-3" style="font-size:18px;">Replies</h2>
+<div class="panel mt-2">
+  {% for r in replies %}
+  <div class="item-row">
+    <div><strong>{{ r.author }}</strong><p class="text-dim mt-1" style="font-size:14px;">{{ r.content }}</p></div>
+  </div>
+  {% else %}
+  <p class="text-dim">No replies yet.</p>
+  {% endfor %}
+</div>
+
+{% if current_user %}
+<form method="POST" class="panel mt-2">
+  <div class="form-group"><label>Your reply</label><textarea name="content" rows="3" required></textarea></div>
+  <button class="btn btn-primary" type="submit">Post reply</button>
+</form>
+{% else %}
+<p class="text-dim mt-2"><a href="{{ url_for('login') }}">Log in</a> to reply.</p>
+{% endif %}
+{% endblock %}

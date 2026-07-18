@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Certificate{% endblock %}
+{% block content %}
+<div class="no-print">
+  <a href="{{ url_for('dashboard') }}" class="back-link">&larr; Back to Dashboard</a>
+</div>
+
+<div class="certificate-card mt-2">
+  <div class="certificate-border">
+    <div class="certificate-corner tl"></div>
+    <div class="certificate-corner tr"></div>
+    <div class="certificate-corner bl"></div>
+    <div class="certificate-corner br"></div>
+
+    <div class="certificate-seal">🛡️</div>
+    <span class="eyebrow" style="justify-content:center;">Certificate of Completion</span>
+    <h1 class="mt-2" style="font-size:34px;">SecureX Lab</h1>
+    <div class="certificate-rule"></div>
+    <p class="text-dim mt-3">This certifies that</p>
+    <h2 class="certificate-name">{{ cert.student_name }}</h2>
+    <p class="text-dim">has successfully completed the course</p>
+    <h3 style="font-size:22px;">{{ cert.course_title }}</h3>
+
+    <div class="certificate-meta mt-4">
+      <div><span class="text-faint">Certificate ID</span><br><span class="mono">{{ cert.cert_id }}</span></div>
+      <div><span class="text-faint">Issued</span><br>{{ cert.issued_at }}</div>
+    </div>
+  </div>
+</div>
+
+<div class="text-center mt-3 no-print">
+  <button class="btn btn-primary" onclick="window.print()">🖨️ Print / Save as PDF</button>
+  <a href="{{ url_for('dashboard') }}" class="btn">Back to Dashboard</a>
+</div>
+{% endblock %}

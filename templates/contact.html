@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Contact Us{% endblock %}
+{% block content %}
+<div class="panel form-card">
+  <span class="eyebrow">Get in touch</span>
+  <h2 class="mt-1">Contact Us</h2>
+  <form method="POST" class="mt-2">
+    <div class="form-group"><label>Name</label><input type="text" name="name" required></div>
+    <div class="form-group"><label>Email</label><input type="email" name="email" required></div>
+    <div class="form-group"><label>Message</label><textarea name="message" rows="4" required></textarea></div>
+    <button class="btn btn-primary btn-block" type="submit">Send message</button>
+  </form>
+</div>
+{% endblock %}

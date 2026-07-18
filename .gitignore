@@ -1,0 +1,40 @@
+# Byte-compiled / optimized files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+env/
+.venv/
+ENV/
+
+# Flask / instance data (contains the SQLite database - never commit real user data)
+instance/
+*.db
+*.sqlite
+*.sqlite3
+
+# Environment variables / secrets
+.env
+.flaskenv
+
+# Editors / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+
+# Coverage / test artifacts
+.pytest_cache/
+.coverage
+htmlcov/

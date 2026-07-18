@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Admin Panel{% endblock %}
+{% block content %}
+<span class="eyebrow">Admin Panel</span>
+<h1 class="mt-1">Platform overview</h1>
+
+<div class="stats-strip panel mt-2" style="padding:0;">
+  <div class="stat"><div class="num">{{ stats.total_users }}</div><div class="label">Total users</div></div>
+  <div class="stat"><div class="num">{{ stats.total_students }}</div><div class="label">Students</div></div>
+  <div class="stat"><div class="num">{{ stats.total_instructors }}</div><div class="label">Instructors</div></div>
+  <div class="stat"><div class="num">{{ stats.total_courses }}</div><div class="label">Courses</div></div>
+</div>
+
+<div class="panel mt-3">
+  <h2 style="font-size:18px;">Manage users</h2>
+  <table>
+    <tr><th>Name</th><th>Email</th><th>Role</th><th>Change role</th></tr>
+    {% for u in users %}
+    <tr>
+      <td>{{ u.name }}</td><td class="text-dim">{{ u.email }}</td><td><span class="tag tag-role">{{ u.role }}</span></td>
+      <td>
+        <form method="POST" action="{{ url_for('change_role', user_id=u.id) }}" style="display:flex;gap:6px;">
+          <select name="role" style="padding:4px 8px;font-size:12px;">
+            <option value="student" {{ 'selected' if u.role=='student' }}>Student</option>
+            <option value="instructor" {{ 'selected' if u.role=='instructor' }}>Instructor</option>
+            <option value="admin" {{ 'selected' if u.role=='admin' }}>Admin</option>
+          </select>
+          <button class="btn btn-sm" type="submit">Update</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+
+<div class="panel mt-3">
+  <h2 style="font-size:18px;">All courses</h2>
+  <table>
+    <tr><th>Title</th><th>Description</th></tr>
+    {% for c in courses %}
+    <tr><td>{{ c.title }}</td><td class="text-dim">{{ c.description }}</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

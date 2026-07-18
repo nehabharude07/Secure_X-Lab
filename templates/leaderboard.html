@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Leaderboard{% endblock %}
+{% block content %}
+<span class="eyebrow">Achievements</span>
+<h1 class="mt-1">🏆 Leaderboard</h1>
+<p class="text-dim">Top students ranked by points earned from courses, labs, and quizzes.</p>
+
+<div class="panel mt-3">
+  <table>
+    <tr><th>Rank</th><th>Student</th><th>Points</th><th>XP</th></tr>
+    {% for u in top_users %}
+    <tr>
+      <td class="mono">#{{ loop.index }}</td>
+      <td>{{ u.name }}</td>
+      <td>{{ u.points }}</td>
+      <td>{{ u.xp }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="4" class="text-dim">No students yet.</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

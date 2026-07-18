@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}My Progress{% endblock %}
+{% block content %}
+<span class="eyebrow">Progress Tracking</span>
+<h1 class="mt-1">Your learning progress</h1>
+
+<div class="stats-strip panel mt-2" style="padding:0;">
+  <div class="stat"><div class="num">{{ enrollments|length }}</div><div class="label">Courses enrolled</div></div>
+  <div class="stat"><div class="num">{{ lab_attempts|length }}</div><div class="label">Labs completed</div></div>
+  <div class="stat"><div class="num">{{ quiz_attempts|length }}</div><div class="label">Quizzes taken</div></div>
+  <div class="stat"><div class="num">{{ badges|length }}</div><div class="label">Badges earned</div></div>
+</div>
+
+<div class="grid grid-2 mt-3">
+  <div class="panel">
+    <h2 style="font-size:18px;">Course progress</h2>
+    {% for e in enrollments %}
+    <div class="item-row">
+      <span>{{ e.title }}</span>
+      <div class="progress-track" style="width:160px;"><div class="progress-fill" style="width:{{ e.progress }}%"></div></div>
+    </div>
+    {% else %}<p class="text-dim">No courses yet.</p>{% endfor %}
+  </div>
+  <div class="panel">
+    <h2 style="font-size:18px;">Lab scores</h2>
+    {% for l in lab_attempts %}
+    <div class="item-row"><span>{{ l.title }}</span><span class="text-dim">{{ l.score }}%</span></div>
+    {% else %}<p class="text-dim">No lab attempts yet.</p>{% endfor %}
+  </div>
+</div>
+
+<div class="panel mt-3">
+  <h2 style="font-size:18px;">Quiz history</h2>
+  <table>
+    <tr><th>Quiz</th><th>Score</th><th>Date</th></tr>
+    {% for q in quiz_attempts %}
+    <tr><td>{{ q.title }}</td><td>{{ q.score }}/{{ q.total }}</td><td class="text-dim">{{ q.taken_at }}</td></tr>
+    {% else %}<tr><td colspan="3" class="text-dim">No quizzes taken yet.</td></tr>{% endfor %}
+  </table>
+</div>
+{% endblock %}

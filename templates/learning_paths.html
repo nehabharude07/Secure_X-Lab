@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Learning Paths{% endblock %}
+{% block content %}
+<span class="eyebrow">Curriculum</span>
+<h1 class="mt-1">Learning Paths</h1>
+<p class="text-dim">Structured tracks from fundamentals to advanced cyber defence.</p>
+
+{% for level in ["Beginner", "Intermediate", "Advanced"] %}
+<div class="mt-4">
+  <div class="section-title"><h2><span class="tag tag-{{ level|lower }}">{{ level }}</span></h2></div>
+  <div class="grid grid-3">
+    {% for path, courses in grouped.get(level, []) %}
+    <div class="card">
+      <h3>{{ path.name }}</h3>
+      <p>{{ path.description }}</p>
+      {% if courses %}
+      <div class="mt-2" style="font-size:13px;">
+        {% for c in courses %}
+        <div class="item-row" style="padding:8px 0;">
+          <a href="{{ url_for('course_detail', course_id=c.id) }}">{{ c.title }}</a>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <p class="text-faint mt-2" style="font-size:12px;">Course coming soon</p>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endfor %}
+{% endblock %}

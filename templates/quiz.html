@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}{{ quiz.title }}{% endblock %}
+{% block content %}
+<span class="eyebrow">Quiz</span>
+<h1 class="mt-1">{{ quiz.title }}</h1>
+
+{% if result %}
+<div class="verdict verdict-{{ 'correct' if result.score/result.total >= 0.7 else 'incorrect' }} mt-2">
+  Score: {{ result.score }}/{{ result.total }}
+</div>
+<div class="panel mt-3">
+  {% for r in result.review %}
+  <div class="item-row" style="display:block;">
+    <strong>{{ r.question }}</strong>
+    <div class="mt-1" style="font-size:13px;">
+      <span class="{{ 'verdict-correct' if r.is_correct else 'verdict-incorrect' }}" style="padding:2px 8px;border-radius:4px;">
+        {{ '✅ Correct' if r.is_correct else '❌ Your answer: ' + (r.picked or '—')|upper }}
+      </span>
+    </div>
+    <p class="text-dim mt-1" style="font-size:13px;">{{ r.explanation }}</p>
+  </div>
+  {% endfor %}
+</div>
+<a href="{{ url_for('quiz', quiz_id=quiz.id) }}" class="btn mt-2">Retake quiz</a>
+{% else %}
+<p class="text-dim mt-1" style="font-size:13px;">This attempt shows {{ questions|length }} randomly-selected questions{% if pool_size %} from a bank of {{ pool_size }}{% endif %} — retake the quiz for a fresh set.</p>
+<form method="POST" class="mt-3">
+  {% for q in questions %}
+  <input type="hidden" name="qids" value="{{ q.id }}">
+  <div class="panel mt-2">
+    <strong>{{ loop.index }}. {{ q.question }}</strong>
+    <div class="mt-2" style="display:flex;flex-direction:column;gap:8px;font-size:14px;">
+      {% for opt in ['a','b','c','d'] %}
+      <label style="display:flex;align-items:center;gap:8px;text-transform:none;font-weight:400;">
+        <input type="radio" name="q_{{ q.id }}" value="{{ opt }}" required style="width:auto;">
+        {{ q['option_' + opt] }}
+      </label>
+      {% endfor %}
+    </div>
+  </div>
+  {% endfor %}
+  <button class="btn btn-primary mt-2" type="submit">Submit quiz</button>
+</form>
+{% endif %}
+{% endblock %}

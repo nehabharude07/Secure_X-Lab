@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Log Analysis{% endblock %}
+{% block content %}
+<span class="eyebrow">Lab · Network Security</span>
+<h1 class="mt-1">📜 Authentication Log Analysis</h1>
+<p class="text-dim">Review the login attempts below and flag unusual activity (e.g. repeated failed logins from one IP).</p>
+
+{% if result %}
+<div class="verdict verdict-{{ 'correct' if result.score >= 70 else 'incorrect' }} mt-2">
+  You scored {{ result.correct }}/{{ result.total }} ({{ result.score }}%)
+</div>
+{% endif %}
+
+<form method="POST" class="panel mt-3">
+  <table>
+    <tr><th>User</th><th>IP</th><th>Time</th><th>Status</th><th>Flag</th></tr>
+    {% for log in logs %}
+    <tr>
+      <td>{{ log.user }}</td><td class="mono">{{ log.ip }}</td><td>{{ log.time }}</td><td>{{ log.status }}</td>
+      <td>
+        <select name="row_{{ log.id }}" style="padding:4px 8px;font-size:12px;">
+          <option value="normal">Normal</option>
+          <option value="suspicious">Suspicious</option>
+        </select>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+  <button class="btn btn-primary mt-2" type="submit">Submit analysis</button>
+</form>
+{% endblock %}
